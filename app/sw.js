@@ -1,0 +1,4 @@
+const V='pcap-f1218aee96',A=["./","icono-192.png","icono-512.png","icono.svg","manifest.webmanifest","assets/archivo-latin-wdth-normal-BiZWqQLQ.woff2","assets/index-BVbnWAPG.js","assets/style-Au6nLZEj.css"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pcap-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(e.request.mode==='navigate'?fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(k=>k.put('./',c));return r}).catch(()=>caches.match('./')):caches.match(e.request).then(r=>r||fetch(e.request)))});
